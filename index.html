@@ -15,6 +15,7 @@
     <button data-tab="symptoms" class="active" data-i18n="tab_symptoms">Symptoms</button>
     <button data-tab="meds" data-i18n="tab_meds">Medications</button>
     <button data-tab="appts" data-i18n="tab_appts">Appointments</button>
+    <button data-tab="chat" data-i18n="tab_chat">Ask AI</button>
     <button data-tab="help" data-i18n="tab_help">Support circle</button>
     <button data-tab="data" data-i18n="tab_data">Backup</button>
   </nav>
@@ -61,6 +62,27 @@
     <ul id="appt-list" class="list"></ul>
   </section>
 
+  <section id="chat" class="panel">
+    <h2 data-i18n="h_chat">AI assistant (optional)</h2>
+    <p class="warn" data-i18n="chat_warn">You are talking to an AI, not a person. It can make mistakes, does not know your medical history, and cannot diagnose or advise on treatment. Ask your care team about anything medical. In an emergency call your local emergency number.</p>
+    <details class="settings"><summary data-i18n="chat_settings">Settings</summary>
+      <label><span data-i18n="chat_provider">Assistant</span>
+        <select id="chat-provider"><option value="off">Off</option><option value="ollama">Ollama on this computer (private)</option><option value="openai">OpenAI-compatible service (online)</option></select></label>
+      <div id="chat-settings-body" hidden>
+        <label><span data-i18n="chat_url">Address</span><input id="chat-url" autocomplete="off"></label>
+        <label><span data-i18n="chat_model">Model</span><input id="chat-model" autocomplete="off"></label>
+        <label id="chat-key-row" hidden><span data-i18n="chat_key">API key (kept only until you close this tab)</span><input id="chat-key" type="password" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" id="chat-consent"><span data-i18n="chat_consent">I understand that what I type here is sent to the address above. For an online service, that company receives it. My symptom log, medications and appointments are never sent.</span></label>
+      </div>
+    </details>
+    <div id="chat-log" class="chat-log" aria-live="polite"></div>
+    <form id="chat-form">
+      <label><span data-i18n="chat_ask">Your question</span><input id="chat-input" autocomplete="off" required></label>
+      <button data-i18n="chat_send">Send</button>
+      <button type="button" id="chat-clear" data-i18n="chat_clear">Clear conversation</button>
+    </form>
+  </section>
+
   <section id="help" class="panel">
     <h2 data-i18n="h_help">Support circle</h2>
     <p class="hint" data-i18n="help_hint">List tasks friends and family can take on (rides, meals, groceries). Share this page's printout or backup file with them.</p>
@@ -87,5 +109,7 @@
 </footer>
 <script src="src/i18n.js"></script>
 <script src="src/app.js"></script>
+<script src="src/safety.js"></script>
+<script src="src/chat.js"></script>
 </body>
 </html>

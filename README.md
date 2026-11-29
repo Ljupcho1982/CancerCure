@@ -6,9 +6,13 @@ A free, private, no-install web app for people with cancer and their support cir
 - **Medications** – daily checklist
 - **Appointments** – with a list of questions to ask
 - **Support circle** – tasks friends and family can take on
+- **Ask AI (optional, off by default)** – chat with a local Ollama model or an OpenAI-compatible service you choose. Fixed safety rules run before the model; your logs are never sent. See `SAFETY_AND_PRIVACY.md` §3a
 - **Backup / print** – export JSON, print a summary for the doctor
 
-All data stays in the browser (`localStorage`). No server, no tracking.
+All data stays in the browser (`localStorage`). No server, no tracking. The only exception is the optional AI chat, which you must switch on and consent to.
+
+## Test
+`node tests/safety.test.js`
 
 Languages: English and Македонски (switch top-right; auto-detected from the browser). Add more in `src/i18n.js`.
 

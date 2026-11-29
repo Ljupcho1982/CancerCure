@@ -1,5 +1,9 @@
 const I18N = {
   en: {
+    tab_chat: 'Ask AI', h_chat: 'AI assistant (optional)', chat_settings: 'Settings', chat_provider: 'Assistant', chat_url: 'Address', chat_model: 'Model',
+    chat_key: 'API key (kept only until you close this tab)', chat_ask: 'Your question', chat_send: 'Send', chat_clear: 'Clear conversation',
+    chat_warn: 'You are talking to an AI, not a person. It can make mistakes, does not know your medical history, and cannot diagnose or advise on treatment. Ask your care team about anything medical. In an emergency call your local emergency number.',
+    chat_consent: 'I understand that what I type here is sent to the address above. For an online service, that company receives it. My symptom log, medications and appointments are never sent.',
     sub: 'A private, free helper for people going through cancer treatment and the people supporting them.',
     tab_symptoms: 'Symptoms', tab_meds: 'Medications', tab_appts: 'Appointments', tab_help: 'Support circle', tab_data: 'Backup',
     h_symptoms: 'Daily symptom log', date: 'Date', symptom: 'Symptom', symptom_ph: 'e.g. nausea, fatigue, pain',
@@ -20,6 +24,10 @@ const I18N = {
     footer: "Not medical advice. This tool does not diagnose or treat. Always follow your care team's guidance."
   },
   mk: {
+    tab_chat: 'Прашај AI', h_chat: 'AI асистент (по избор)', chat_settings: 'Поставки', chat_provider: 'Асистент', chat_url: 'Адреса', chat_model: 'Модел',
+    chat_key: 'API клуч (се чува само додека го затворите табот)', chat_ask: 'Вашето прашање', chat_send: 'Испрати', chat_clear: 'Исчисти разговор',
+    chat_warn: 'Разговарате со AI, не со човек. Може да згреши, не ја знае вашата медицинска историја и не може да дијагностицира или да советува за лекување. За сè медицинско прашајте го вашиот медицински тим. При итност повикајте го локалниот број за итна помош.',
+    chat_consent: 'Разбирам дека она што го пишувам овде се испраќа на адресата погоре. Кај онлајн услуга, таа компанија го добива. Мојот дневник на симптоми, лековите и прегледите никогаш не се испраќаат.',
     sub: 'Приватен, бесплатен помошник за луѓето на лекување од рак и за оние што ги поддржуваат.',
     tab_symptoms: 'Симптоми', tab_meds: 'Лекови', tab_appts: 'Прегледи', tab_help: 'Круг на поддршка', tab_data: 'Резервна копија',
     h_symptoms: 'Дневник на симптоми', date: 'Датум', symptom: 'Симптом', symptom_ph: 'пр. гадење, замор, болка',
