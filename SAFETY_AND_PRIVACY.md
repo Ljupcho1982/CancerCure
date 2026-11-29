@@ -22,7 +22,7 @@ service.
 |---|---|
 | Where is data stored? | Only in the user's own browser (`localStorage`). |
 | Is there a server or account? | No. |
-| Is anything sent anywhere? | No. The app makes no network requests of its own. The page and scripts are loaded from GitHub Pages, and nothing the user enters leaves their device. |
+| Is anything sent anywhere? | Not by default. The app makes no network requests of its own unless the user turns on the optional AI assistant (see section 3a). The page and scripts are loaded from GitHub Pages, and nothing the user enters leaves their device. |
 | Analytics, cookies, trackers, ads? | None. |
 | Third-party scripts, fonts or embeds? | None. |
 | Who can see the data? | Anyone with access to that browser profile on that device. |
@@ -122,6 +122,25 @@ We list these openly so they get fixed.
 - There is no crisis or self-harm support information in the app yet.
 - Translations, including the safety warning, have not yet been reviewed by
   clinicians or native speakers.
+
+## 3a. Optional AI assistant (DRAFT, awaiting review)
+
+The **Ask AI** tab is **off by default**. This is the only feature that can send data off the device, and only after the user picks an assistant and ticks a consent box.
+
+- **Two choices, no app server.** Ollama running on the user's own computer (text stays on the device), or any OpenAI-compatible online service the user supplies an address and key for (that company receives what the user types). The app has no backend of its own and no key of its own.
+- **What is sent:** only the text typed in that tab, the last few turns of that conversation, and a fixed instruction prompt. The symptom log, medications, appointments and tasks are never attached.
+- **Storage:** the conversation is kept in memory only and disappears on reload. The address, model name and consent choice are saved in the browser; the API key is kept in `sessionStorage` (cleared when the tab closes).
+- **Escalation outside the model:** `src/safety.js` checks every message with fixed keyword rules (English and Macedonian) before anything is sent. If a crisis or urgent term matches, the model is not called and a fixed message is shown. The model's reply is also checked for crisis terms. Tested in `tests/safety.test.js`.
+- **Disclosure:** a standing notice says the user is talking to an AI that can be wrong and cannot diagnose or advise on treatment.
+- **Instruction prompt** forbids diagnosis, result interpretation, treatment or dose advice, prognosis, reassurance that a symptom is harmless, and pretending to be human.
+
+Known gaps for this feature (against section 4, "If AI or an LLM is ever added"):
+- **Not grounded.** Answers are not tied to cited, vetted sources yet. The prompt only asks for general information and a referral to the care team. This is the main gap and needs a retrieval source such as national cancer institute pages.
+- **Keyword rules are a draft** and will miss paraphrases and misspellings. Clinician and native-speaker review is needed.
+- **No evaluation yet** with clinicians on realistic scenarios, and no bias testing across languages.
+- **No human review of conversations** (none are stored, by design).
+- **Online services** have their own retention and training policies. The app cannot control them.
+- Rule 1 of section 2 ("no third-party services until reviewed") is met only because the feature is opt-in with no default service; reviewers should confirm that reading.
 
 ## 4. Safety rules for future features
 
@@ -229,7 +248,8 @@ All of the above still applies, plus:
 - [ ] Add country-aware emergency and crisis information
 - [ ] Clinician review of the urgent-symptom list and wording
 - [x] Gentle, rule-based prompt when a high-severity symptom is logged (draft; needs clinician review of threshold and wording)
-- [ ] Keyword and repeated-score rules (needs clinician input)
+- [ ] Keyword and repeated-score rules (needs clinician input). A first draft keyword check now guards the AI chat only; it does not yet apply to the symptom log.
+- [ ] Ground the AI assistant in vetted, cited sources and evaluate it with clinicians
 - [x] Validate and escape imported data
 - [ ] Plain-language privacy notice shown in the app
 - [ ] Optional passcode or encryption for local data and backups
